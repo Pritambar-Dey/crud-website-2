@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project List Page</title>
+</head>
+<body>
+    <a href="{% url 'project_create' %}"> Add New Project</a>
+
+    {% for projects in project %}
+        <p>{{ projects.title }}</p>
+        <p>{{ projects.description }}</p>
+        <a href="{% url 'project_edit' projects.id %}">Edit</a>
+        <a href="{% url 'project_delete' projects.id %}">Delete</a>
+    {% empty %}
+            <p>No project added right now.</p>
+    {% endfor %}
+
+</body>
+</html>
